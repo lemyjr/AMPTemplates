@@ -343,6 +343,27 @@
         }
     },
     {
+        "DisplayName": "Day and Night Cycle",
+        "Category": "Infinite Rails:stadia_controller",
+        "IncludeInCommandLine": false,
+        "Subcategory": "Time and Weather:schedule:4",
+        "Description": "Choose how long a complete game day lasts in real time. Real-time follows the server clock. Fixed keeps the time set under Starting Hour. Changes are applied on each server start. Choose an explicit cycle; AMP may write the keep-saved value as a string instead of JSON null.",
+        "Keywords": "day night cycle time dayDuration",
+        "FieldName": "dayDuration",
+        "InputType": "enum",
+        "ParamFieldName": "dayDuration",
+        "DefaultValue": "null",
+        "EnumValues": {
+            "null": "Keep saved world settings (default)",
+            "MIN_10": "10 minutes",
+            "MIN_20": "20 minutes",
+            "MIN_60": "60 minutes",
+            "MIN_120": "120 minutes",
+            "REALTIME": "Real-time clock",
+            "FIXED": "Fixed time"
+        }
+    },
+    {
         "DisplayName": "Starting Hour",
         "Category": "Infinite Rails:stadia_controller",
         "Subcategory": "Time and Weather:schedule:4",
