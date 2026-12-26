@@ -1,1 +1,8 @@
-[]
+[
+    {
+        "ConfigFile": "InfiniteRails_Data/config.txt",
+        "AutoMap": true,
+        "Importable": true,
+        "ConfigType": "json"
+    }
+]

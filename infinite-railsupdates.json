@@ -6,5 +6,14 @@
         "UpdateSourceData": "5484540",
         "UpdateSourceArgs": "3399920",
         "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Default Configuration",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "{\n  \"seed\": -1,\n  \"port\": 64888,\n  \"statusPort\": 65002,\n  \"autobackup\": true,\n  \"autobackupIntervalMinutes\": 2,\n  \"isCreativeMode\": false,\n  \"startMoney\": 250000,\n  \"animalsEnabled\": false,\n  \"weatherEnabled\": false,\n  \"terrain\": {\n    \"scale\": 1.0,\n    \"mountains\": 1.0,\n    \"mountainHeight\": 1.0,\n    \"hills\": 1.0,\n    \"plateauRelief\": 1.0,\n    \"seas\": 1.0,\n    \"rivers\": 1.0,\n    \"deserts\": 1.0,\n    \"forests\": 1.0\n  },\n  \"dayDuration\": null,\n  \"startHour\": -1.0,\n  \"dayLengthHours\": -1.0,\n  \"loginRequired\": false,\n  \"motd\": \"\",\n  \"customSpawn\": false,\n  \"spawnX\": 64.0,\n  \"spawnZ\": 64.0,\n  \"autoUpdate\": false,\n  \"autoUpdateCheckMinutes\": 30,\n  \"steamCmdPath\": \"\",\n  \"playerPermissions\": [\n    {\n      \"playerName\": \"Default\",\n      \"mode\": \"Normal\",\n      \"flyModeEnabled\": true,\n      \"canDriveTrains\": true\n    }\n  ]\n}\n",
+        "UpdateSourceArgs": "{{$FullBaseDir}}InfiniteRails_Data/config.txt",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
     }
 ]
