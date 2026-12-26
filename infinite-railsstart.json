@@ -1,10 +1,10 @@
 [
     {
-        "UpdateStageName": "Synchronize AMP Player Permissions and Day Cycle",
+        "UpdateStageName": "Initialize First Administrator and Day Cycle",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/usr/bin/python3",
-        "UpdateSourceArgs": "\"{{$FullBaseDir}}AMP_PlayerPermissions/sync_permissions.py\" apply \"{{$FullBaseDir}}InfiniteRails_Data/config.txt\" \"{{$FullBaseDir}}AMP_PlayerPermissions\"",
+        "UpdateSourceArgs": "\"{{$FullBaseDir}}AMP_PlayerPermissions/bootstrap_admin.py\" \"{{$FullBaseDir}}InfiniteRails_Data/config.txt\" \"{{$FullBaseDir}}AMP_PlayerPermissions/initial-admin.json\"",
         "SkipOnFailure": false
     }
 ]

@@ -4,5 +4,11 @@
         "AutoMap": true,
         "Importable": true,
         "ConfigType": "json"
+    },
+    {
+        "ConfigFile": "AMP_PlayerPermissions/initial-admin.json",
+        "AutoMap": true,
+        "Importable": false,
+        "ConfigType": "json"
     }
 ]
