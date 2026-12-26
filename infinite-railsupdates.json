@@ -15,30 +15,5 @@
         "UpdateSourceArgs": "{{$FullBaseDir}}InfiniteRails_Data/config.txt",
         "OverwriteExistingFiles": false,
         "SkipOnFailure": false
-    },
-    {
-        "UpdateStageName": "Create AMP Player Permissions Folder",
-        "UpdateSourcePlatform": "Linux",
-        "UpdateSource": "CreateDirectory",
-        "UpdateSourceArgs": "{{$FullBaseDir}}AMP_PlayerPermissions",
-        "SkipOnFailure": false
-    },
-    {
-        "UpdateStageName": "Create Initial Administrator Settings",
-        "UpdateSourcePlatform": "Linux",
-        "UpdateSource": "CreateFile",
-        "UpdateSourceData": "{\n  \"initialAdminName\": \"\"\n}\n",
-        "UpdateSourceArgs": "{{$FullBaseDir}}AMP_PlayerPermissions/initial-admin.json",
-        "OverwriteExistingFiles": false,
-        "SkipOnFailure": false
-    },
-    {
-        "UpdateStageName": "Install Initial Admin Bootstrap",
-        "UpdateSourcePlatform": "Linux",
-        "UpdateSource": "CreateFile",
-        "UpdateSourceData": "#!/usr/bin/env python3\n\"\"\"Bootstrap a single administrator without synchronizing in-game permissions.\"\"\"\nimport json\nimport os\nimport stat\nimport sys\nimport tempfile\nfrom pathlib import Path\n\n\ndef atomic_write(path, content):\n    fd, temp = tempfile.mkstemp(prefix=\".amp-\", dir=path.parent)\n    try:\n        if path.exists():\n            os.fchmod(fd, stat.S_IMODE(path.stat().st_mode))\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\", newline=\"\\n\") as out:\n            out.write(content)\n        os.replace(temp, path)\n    finally:\n        if os.path.exists(temp):\n            os.unlink(temp)\n\n\ndef run(config_path, setup_path):\n    data = json.loads(config_path.read_text(encoding=\"utf-8-sig\"))\n    entries = data.get(\"playerPermissions\")\n    if not isinstance(entries, list) or not all(isinstance(e, dict) for e in entries):\n        raise ValueError(\"Invalid playerPermissions; configuration not changed\")\n    if len([e for e in entries if e.get(\"playerName\") == \"Default\"]) != 1:\n        raise ValueError(\"Expected exactly one Default permissions entry\")\n    marker = setup_path.parent / \".initial-admin-completed\"\n    changed = False\n    complete = False\n    if not marker.exists():\n        existing = any(e.get(\"mode\") == \"Admin\" and e.get(\"playerName\") != \"Default\" for e in entries)\n        if existing:\n            print(\"Existing administrator detected; skipping initial admin setup.\", flush=True)\n            complete = True\n        else:\n            setup = json.loads(setup_path.read_text(encoding=\"utf-8-sig\"))\n            name = setup.get(\"initialAdminName\", \"\")\n            if not isinstance(name, str) or any(ord(c) < 32 or ord(c) == 127 for c in name):\n                raise ValueError(\"Initial Admin Name must be a single valid nickname\")\n            name = name.strip()\n            if name.casefold() == \"default\":\n                raise ValueError(\"Default is reserved; use an individual nickname\")\n            if name:\n                matches = [e for e in entries if isinstance(e.get(\"playerName\"), str) and e[\"playerName\"].casefold() == name.casefold()]\n                if len(matches) > 1:\n                    raise ValueError(\"Duplicate matching player permissions\")\n                if matches:\n                    matches[0][\"mode\"] = \"Admin\"\n                else:\n                    entries.append({\"playerName\": name, \"mode\": \"Admin\", \"flyModeEnabled\": True, \"canDriveTrains\": True})\n                changed = complete = True\n                print(\"Initial administrator configured. Further permissions are managed in-game or through the server console.\", flush=True)\n    if data.get(\"dayDuration\") == \"null\":\n        data[\"dayDuration\"] = None\n        changed = True\n    if changed:\n        atomic_write(config_path, json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + \"\\n\")\n    if complete:\n        atomic_write(marker, \"1\\n\")\n    if not data.get(\"loginRequired\") and any(e.get(\"mode\") == \"Admin\" for e in entries):\n        print(\"WARNING: Player login is disabled. Admin nicknames can be impersonated. Enable individual player login and register admin nicknames before allowing untrusted access.\", flush=True)\n\n\nif __name__ == \"__main__\":\n    try:\n        if len(sys.argv) != 3:\n            raise ValueError(\"Expected game config and initial-admin settings paths\")\n        run(Path(sys.argv[1]), Path(sys.argv[2]))\n    except (OSError, ValueError, TypeError) as exc:\n        sys.exit(f\"AMP initial admin setup: {exc}\")\n",
-        "UpdateSourceArgs": "{{$FullBaseDir}}AMP_PlayerPermissions/bootstrap_admin.py",
-        "OverwriteExistingFiles": true,
-        "SkipOnFailure": false
     }
 ]

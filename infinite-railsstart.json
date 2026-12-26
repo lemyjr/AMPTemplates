@@ -1,10 +1,1 @@
-[
-    {
-        "UpdateStageName": "Initialize First Administrator and Day Cycle",
-        "UpdateSourcePlatform": "Linux",
-        "UpdateSource": "Executable",
-        "UpdateSourceData": "/usr/bin/python3",
-        "UpdateSourceArgs": "\"{{$FullBaseDir}}AMP_PlayerPermissions/bootstrap_admin.py\" \"{{$FullBaseDir}}InfiniteRails_Data/config.txt\" \"{{$FullBaseDir}}AMP_PlayerPermissions/initial-admin.json\"",
-        "SkipOnFailure": false
-    }
-]
+[]

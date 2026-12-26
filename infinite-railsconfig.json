@@ -343,27 +343,6 @@
         }
     },
     {
-        "DisplayName": "Day and Night Cycle",
-        "Category": "Infinite Rails:stadia_controller",
-        "IncludeInCommandLine": false,
-        "Subcategory": "Time and Weather:schedule:4",
-        "Description": "Choose how long a complete game day lasts in real time. Real-time follows the server clock. Fixed keeps the time set under Starting Hour. Keep saved settings preserves the world's current cycle. Changes are applied on each server start.",
-        "Keywords": "day night cycle time dayDuration",
-        "FieldName": "dayDuration",
-        "InputType": "enum",
-        "ParamFieldName": "dayDuration",
-        "DefaultValue": "null",
-        "EnumValues": {
-            "null": "Keep saved world settings (default)",
-            "MIN_10": "10 minutes",
-            "MIN_20": "20 minutes",
-            "MIN_60": "60 minutes",
-            "MIN_120": "120 minutes",
-            "REALTIME": "Real-time clock",
-            "FIXED": "Fixed time"
-        }
-    },
-    {
         "DisplayName": "Starting Hour",
         "Category": "Infinite Rails:stadia_controller",
         "Subcategory": "Time and Weather:schedule:4",
@@ -427,20 +406,6 @@
         "MinValue": "1",
         "MultipleOf": "1",
         "Suffix": "minutes",
-        "EnumValues": {}
-    },
-    {
-        "DisplayName": "Initial Admin Name",
-        "Category": "Infinite Rails:stadia_controller",
-        "Subcategory": "Player Permissions:supervisor_account:6",
-        "Description": "Exact in-game nickname of the first administrator. Optional; leave empty to skip. Applied once when no administrator exists. Further permissions are managed in-game or through the server console, and are not overwritten on restart. This field is ignored after initialization or when an existing administrator is detected. For public access, enable Require Player Login and register the admin nickname before allowing other players to connect.",
-        "Keywords": "initial admin administrator nickname player permissions",
-        "FieldName": "initialAdminName",
-        "InputType": "text",
-        "ParamFieldName": "initialAdminName",
-        "IncludeInCommandLine": false,
-        "DefaultValue": "",
-        "ExcludeFromImport": true,
         "EnumValues": {}
     }
 ]
