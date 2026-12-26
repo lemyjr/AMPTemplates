@@ -1,0 +1,10 @@
+[
+    {
+        "UpdateStageName": "SteamCMD Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "5484540",
+        "UpdateSourceArgs": "3399920",
+        "SkipOnFailure": false
+    }
+]

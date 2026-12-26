@@ -1,0 +1,16 @@
+[
+    {
+        "Protocol": "Both",
+        "Port": 64888,
+        "Ref": "GamePort",
+        "Name": "Game Port",
+        "Description": "Game traffic; TCP/UDP provisional until tested"
+    },
+    {
+        "Protocol": "TCP",
+        "Port": 65002,
+        "Ref": "StatusPort",
+        "Name": "Status Page Port",
+        "Description": "HTTP status page for the in-game server list; default port or game port plus one required for listing"
+    }
+]
