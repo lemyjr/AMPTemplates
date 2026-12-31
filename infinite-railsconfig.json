@@ -28,6 +28,21 @@
         "EnumValues": {}
     },
     {
+        "DisplayName": "Maximum Players",
+        "Category": "Infinite Rails:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Maximum number of simultaneous players. Defaults to 20. The limit applies to new connections; players already online are not disconnected. Players explicitly configured as administrators may join even when the server is full.",
+        "Keywords": "maxPlayers Maximum Players",
+        "FieldName": "maxPlayers",
+        "InputType": "number",
+        "ParamFieldName": "maxPlayers",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "20",
+        "MinValue": "1",
+        "MultipleOf": "1",
+        "EnumValues": {}
+    },
+    {
         "DisplayName": "Require Player Login",
         "Category": "Infinite Rails:stadia_controller",
         "Subcategory": "Server:dns:1",
@@ -164,6 +179,39 @@
         "IncludeInCommandLine": false,
         "DefaultValue": "-1",
         "MultipleOf": "1",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "World Mode",
+        "Category": "Infinite Rails:stadia_controller",
+        "Subcategory": "World Generation:terrain:3",
+        "Description": "Select the initial world layout. Wilderness: empty land for players to build from scratch. Pioneer: pre-generated towns, villages, industry and roads, but no railway infrastructure or trains. Living: existing railways, stations, towns and industry. Pioneer and Living can generate additional districts as players explore. Applies only when creating a new world; existing worlds keep their original mode.",
+        "Keywords": "worldMode World Mode",
+        "FieldName": "worldMode",
+        "InputType": "enum",
+        "ParamFieldName": "worldMode",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "Wilderness",
+        "EnumValues": {
+            "Wilderness": "Wilderness (empty world)",
+            "Pioneer": "Pioneer (towns, industry and roads)",
+            "Living": "Living (existing railway network)"
+        }
+    },
+    {
+        "DisplayName": "Generated Country Size",
+        "Category": "Infinite Rails:stadia_controller",
+        "Subcategory": "World Generation:terrain:3",
+        "Description": "Controls how far pre-generated settlements and infrastructure extend in a Pioneer or Living world, in kilometres across, centred on the start. 0 means unlimited. Sizes round up to whole 4 km districts (e.g. 10 becomes 12 x 12 km). Terrain continues beyond the generated country. Applies only when creating a new world and has no effect in Wilderness mode.",
+        "Keywords": "worldSizeKm Generated Country Size",
+        "FieldName": "worldSizeKm",
+        "InputType": "number",
+        "ParamFieldName": "worldSizeKm",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "0",
+        "MinValue": "0",
+        "MultipleOf": "1",
+        "Suffix": "km",
         "EnumValues": {}
     },
     {
